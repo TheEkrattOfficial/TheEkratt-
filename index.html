@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheEkratt — विचारों की स्वतंत्र दुनिया</title>
+<meta name="description" content="TheEkratt पर दर्शन, समाज, राजनीति, मनोविज्ञान और विचारों पर हिंदी व अंग्रेज़ी लेख पढ़ें।">
+<meta name="keywords" content="TheEkratt, philosophy, विचार, दर्शन, राजनीति, समाज, psychology, Hindi articles">
+<meta property="og:title" content="TheEkratt — विचारों की स्वतंत्र दुनिया">
+<meta property="og:description" content="Ideas that question, challenge and inspire.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://theekratt.com/">
+<style>
+:root{--bg:#f7f5f0;--ink:#18202b;--muted:#6c7380;--accent:#b65a35;--navy:#142437;--line:#e3ded5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Noto Serif',serif}
+header{background:var(--navy);color:#fff;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
+.logo{font-size:28px;font-weight:bold;letter-spacing:-1px}.logo span{color:#e6a47d}
+nav{display:flex;gap:22px;align-items:center}nav a{color:#dbe2e9;text-decoration:none;font-family:Arial,sans-serif;font-size:14px}
+button,.btn{border:0;background:var(--accent);color:white;padding:10px 15px;border-radius:4px;cursor:pointer;font-weight:bold}
+.hero{padding:70px 5vw 58px;background:linear-gradient(120deg,#142437,#253e55);color:white}
+.hero small{color:#e6a47d;text-transform:uppercase;letter-spacing:3px;font-family:Arial,sans-serif}
+.hero h1{font-size:clamp(38px,7vw,72px);max-width:800px;line-height:1.08;margin:18px 0}
+.hero p{font-size:20px;color:#d3dbe4;max-width:620px;line-height:1.7}
+.wrap{max-width:1100px;margin:auto;padding:38px 22px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.toolbar h2{font-size:30px;margin:0}.search{padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:white;min-width:220px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.categories button{background:#e9e3d9;color:#354052}.categories button.active{background:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.article{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.article img{width:100%;height:190px;object-fit:cover;background:#ddd}.article .content{padding:22px;display:flex;flex-direction:column;flex:1}
+.tag{font:12px Arial,sans-serif;color:var(--accent);text-transform:uppercase;letter-spacing:1px}.article h3{font-size:24px;line-height:1.25;margin:12px 0}.article p{line-height:1.6;color:var(--muted)}.meta{font:12px Arial,sans-serif;color:var(--muted);margin-top:auto;padding-top:12px}
+.empty{color:var(--muted);padding:40px;text-align:center}.about{background:#eee9df;padding:35px;border-radius:8px;margin-top:50px}.about h2{font-size:28px}.about p{max-width:750px;line-height:1.8}
+footer{background:var(--navy);color:#cbd5df;padding:35px 5vw;font:14px Arial,sans-serif;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#reader{display:none;background:white;padding:30px;border-radius:8px;margin-bottom:30px}#reader h1{font-size:38px}#reader .body{line-height:1.9;white-space:pre-wrap;font-size:18px}.comment{border-top:1px solid var(--line);padding:12px 0}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}}@media(max-width:560px){header{padding:14px 18px}.logo{font-size:23px}nav a{display:none}.hero{padding:48px 22px}.grid{grid-template-columns:1fr}.wrap{padding:28px 18px}}
+</style>
+</head>
+<body>
+<header><div class="logo">The<span>Ekratt</span></div><nav><a href="#articles" data-hi="लेख" data-en="Articles">लेख</a><a href="#about" data-hi="परिचय" data-en="About">परिचय</a><a href="#footer" data-hi="संपर्क" data-en="Contact">संपर्क</a><button id="lang">EN</button></nav></header>
+<section class="hero"><small>Ideas • Philosophy • Society</small><h1 data-hi="विचारों की स्वतंत्र दुनिया।" data-en="A free world of ideas.">विचारों की स्वतंत्र दुनिया।</h1><p data-hi="यहाँ प्रश्न उठते हैं, विचार टकराते हैं और नए दृष्टिकोण जन्म लेते हैं। दर्शन, समाज, राजनीति और मनोविज्ञान पर स्वतंत्र लेख।" data-en="A place to question, challenge ideas and discover new perspectives. Independent writing on philosophy, society, politics and psychology.">यहाँ प्रश्न उठते हैं, विचार टकराते हैं और नए दृष्टिकोण जन्म लेते हैं। दर्शन, समाज, राजनीति और मनोविज्ञान पर स्वतंत्र लेख।</p><a class="btn" href="#articles" data-hi="विचार पढ़ें ↓" data-en="Explore ideas ↓">विचार पढ़ें ↓</a></section>
+<main class="wrap" id="articles"><div class="toolbar"><h2 data-hi="नवीनतम लेख" data-en="Latest articles">नवीनतम लेख</h2><input class="search" id="search" placeholder="लेख खोजें / Search articles"></div>
+<div class="categories"><button class="active" data-cat="all">All / सभी</button><button data-cat="Philosophy">Philosophy / दर्शन</button><button data-cat="Society">Society / समाज</button><button data-cat="Politics">Politics / राजनीति</button><button data-cat="Psychology">Psychology / मनोविज्ञान</button><button data-cat="Ideas">Ideas / विचार</button></div>
+<div id="reader"></div><div class="grid" id="posts"><div class="empty">लेख लोड हो रहे हैं…</div></div>
+<section class="about" id="about"><h2 data-hi="TheEkratt के बारे में" data-en="About TheEkratt">TheEkratt के बारे में</h2><p data-hi="TheEkratt एक स्वतंत्र विचार-मंच है, जहाँ लेखक अपने विचार, विश्लेषण और अन्य चिंतकों के दर्शन पर लेख साझा करता है। उद्देश्य किसी विचार को आँख मूँदकर स्वीकारना नहीं, बल्कि पढ़ना, समझना और प्रश्न करना है।" data-en="TheEkratt is an independent ideas platform for essays, reflections and explorations of thinkers. Its purpose is not blind acceptance, but reading, understanding and questioning.">TheEkratt एक स्वतंत्र विचार-मंच है, जहाँ लेखक अपने विचार, विश्लेषण और अन्य चिंतकों के दर्शन पर लेख साझा करता है। उद्देश्य किसी विचार को आँख मूँदकर स्वीकारना नहीं, बल्कि पढ़ना, समझना और प्रश्न करना है।</p></section>
+</main><footer id="footer"><div>© <span id="year"></span> TheEkratt.com — Independent ideas, open to all.</div><div>Hindi | English • Privacy • Contact: editor@theekratt.com</div></footer>
+<script>
+let english=false,category='all',allPosts=[];
+const $=s=>document.querySelector(s);
+function esc(s=''){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function title(p){return english?p.title_en:p.title_hi}
+function body(p){return english?p.body_en:p.body_hi}
+function render(){
+ const q=$('#search').value.toLowerCase();
+ const list=allPosts.filter(p=>(category==='all'||p.category===category)&&(`${p.title_hi} ${p.title_en} ${p.category}`).toLowerCase().includes(q));
+ $('#posts').innerHTML=list.length?list.map(p=>`<article class="article">${p.image?`<img src="${esc(p.image)}" alt="${esc(title(p))}">`:''}<div class="content"><span class="tag">${esc(p.category||'Ideas')}</span><h3>${esc(title(p))}</h3><p>${esc((body(p)||'').slice(0,160))}${(body(p)||'').length>160?'…':''}</p><div class="meta">${new Date(p.created_at).toLocaleDateString()} · ${p.views} views · ${p.likes} likes</div><button style="margin-top:16px" onclick="openPost('${esc(p.slug)}')">${english?'Read article →':'पूरा लेख पढ़ें →'}</button></div></article>`).join(''):'<div class="empty">No articles yet. / अभी कोई लेख प्रकाशित नहीं है।</div>';
+}
+async function load(){try{allPosts=await(await fetch('/api/posts')).json();render();const slug=new URLSearchParams(location.search).get('post');if(slug)openPost(slug)}catch(e){$('#posts').innerHTML='<div class="empty">Website API is not connected. Run server.js to start.</div>'}}
+async function openPost(slug){const p=await(await fetch('/api/posts/'+slug)).json();if(p.error)return;const r=$('#reader');r.style.display='block';r.innerHTML=`<button onclick="$('#reader').style.display='none'">← ${english?'Back':'वापस'}</button><span class="tag">${esc(p.category)}</span><h1>${esc(title(p))}</h1><div class="meta">${p.views} views · ${p.likes} likes</div>${p.image?`<img style="width:100%;max-height:420px;object-fit:cover;margin:20px 0" src="${esc(p.image)}">`:''}<div class="body">${esc(body(p))}</div><button onclick="like(${p.id})" style="margin:20px 0">♥ ${english?'Like':'पसंद करें'} (${p.likes})</button><h2>${english?'Comments':'टिप्पणियाँ'}</h2>${(p.comments||[]).map(c=>`<div class="comment"><b>${esc(c.name)}</b><p>${esc(c.body)}</p></div>`).join('')}<form onsubmit="comment(event,${p.id})"><input name="name" placeholder="${english?'Your name':'आपका नाम'}" required class="search"><p><textarea name="body" required rows="4" style="width:100%;padding:12px" placeholder="${english?'Write a comment':'टिप्पणी लिखें'}"></textarea></p><button>${english?'Submit comment':'टिप्पणी भेजें'}</button></form>`;r.scrollIntoView({behavior:'smooth'});}
+async function like(id){await fetch('/api/posts/'+id+'/like',{method:'POST'});load()}
+async function comment(e,id){e.preventDefault();const f=new FormData(e.target);const res=await fetch('/api/posts/'+id+'/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.get('name'),body:f.get('body')})});alert((await res.json()).message||'Submitted');e.target.reset()}
+$('#lang').onclick=()=>{english=!english;$('#lang').textContent=english?'हिंदी':'EN';document.querySelectorAll('[data-hi]').forEach(e=>e.textContent=english?e.dataset.en:e.dataset.hi);render()};
+$('#search').oninput=render;document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('#year').textContent=new Date().getFullYear();load();
+</script>
+</body></html>

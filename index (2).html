@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>लेख संग्रह — Homepage</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">लेख संग्रह</a>
+      <input id="search" class="search-input" type="search" placeholder="लेख खोजें..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>सभी लेख</h1>
+    <div id="posts" class="posts-grid">लोड हो रहा है...</div>
+  </main>
+
+  <script>
+    const postsContainer = document.getElementById("posts");
+    const searchInput = document.getElementById("search");
+    let allPosts = [];
+
+    function renderPosts(list) {
+      if (!list.length) {
+        postsContainer.innerHTML = "<p>कोई लेख नहीं मिला।</p>";
+        return;
+      }
+      const sorted = [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
+      postsContainer.innerHTML = sorted.map(post => `
+        <article class="post-card">
+          <div>
+            <div class="post-meta">${post.date} ${post.category ? "• " + post.category : ""}</div>
+            <h2 class="post-title">
+              <a href="post.html?slug=${encodeURIComponent(post.slug)}">${post.title}</a>
+            </h2>
+            <p class="post-excerpt">${post.excerpt || ""}</p>
+          </div>
+          <a class="read-more" href="post.html?slug=${encodeURIComponent(post.slug)}">पूरा लेख पढ़ें →</a>
+        </article>
+      `).join("");
+    }
+
+    fetch("posts/index.json?v=" + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        allPosts = data.posts || [];
+        renderPosts(allPosts);
+      })
+      .catch(() => {
+        postsContainer.innerHTML = "<p>लेखों की सूची लोड नहीं हो सकी।</p>";
+      });
+
+    searchInput.addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase();
+      const filtered = allPosts.filter(p =>
+        (p.title || "").toLowerCase().includes(q) ||
+        (p.excerpt || "").toLowerCase().includes(q) ||
+        (p.category || "").toLowerCase().includes(q)
+      );
+      renderPosts(filtered);
+    });
+  </script>
+</body>
+</html>

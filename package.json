@@ -1,0 +1,12 @@
+{
+  "name": "theekratt",
+  "version": "1.0.0",
+  "description": "TheEkratt - Bilingual platform for philosophy, politics, religion, psychology and ideas",
+  "private": true,
+  "scripts": {
+    "start": "echo TheEkratt static website is ready for GitHub Pages"
+  },
+  "keywords": ["philosophy", "politics", "religion", "psychology", "hindi", "ideas"],
+  "author": "Ekratt Pratap",
+  "license": "MIT"
+}
