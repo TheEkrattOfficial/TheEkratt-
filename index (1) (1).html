@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheEkratt — विचारों की स्वतंत्र दुनिया</title>
+  <style>
+    :root {
+      --navy: #1b2a38;
+      --navy-dark: #131e29;
+      --accent: #b9382c;
+      --accent-hover: #962b21;
+      --bg: #f4f6f8;
+      --card-bg: #ffffff;
+      --text: #22292f;
+      --muted: #606f7b;
+      --border: #dce2e6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: #fff; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      padding: 3rem 2rem 3.5rem;
+      text-align: left;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      font-weight: 800;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #d6e0ea;
+      max-width: 720px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-title {
+      font-size: 1.7rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Filter Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .filter-btn {
+      background: #e9eef2;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .search-box {
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-width: 240px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    /* Article Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+    .badge {
+      display: inline-block;
+      background: #eef2f6;
+      color: var(--navy);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+    .card h3:hover { color: var(--accent); }
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+    .excerpt {
+      font-size: 0.94rem;
+      color: #444;
+      margin-bottom: 1.2rem;
+    }
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .action-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-weight: 600;
+    }
+    .action-btn:hover, .action-btn.liked { color: var(--accent); }
+
+    /* About */
+    .about {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    .about h2 { color: var(--navy); margin-bottom: 0.6rem; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #eef2f6;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .form-group textarea { min-height: 150px; resize: vertical; }
+
+    /* Comments */
+    .comments-section {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+    .comment-item {
+      background: var(--bg);
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+    .comment-author {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+    .comment-text {
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">TheEkratt</a>
+    <nav>
+      <a href="#articles">लेख</a>
+      <a href="#about">परिचय</a>
+      <button class="btn-primary" onclick="openAddModal()">+ नया लेख लिखें</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>TheEkratt</h1>
+      <p>यहाँ प्रश्न उठते हैं, विचार टकराते हैं और नए दृष्टिकोण जन्म लेते हैं। दर्शन, समाज, राजनीति और मनोविज्ञान पर स्वतंत्र लेख।</p>
+      <a href="#articles" class="btn-primary" style="text-decoration:none; display:inline-block;">विचार पढ़ें ↓</a>
+    </div>
+  </section>
+
+  <main class="container" id="articles">
+    <div class="section-header">
+      <h2 class="section-title">नवीनतम लेख</h2>
+    </div>
+
+    <div class="controls">
+      <div class="filters" id="filterButtons">
+        <button class="filter-btn active" data-cat="All">All / सभी</button>
+        <button class="filter-btn" data-cat="Philosophy">Philosophy / दर्शन</button>
+        <button class="filter-btn" data-cat="Society">Society / समाज</button>
+        <button class="filter-btn" data-cat="Politics">Politics / राजनीति</button>
+        <button class="filter-btn" data-cat="Psychology">Psychology / मनोविज्ञान</button>
+        <button class="filter-btn" data-cat="Ideas">Ideas / विचार</button>
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="लेख खोजें / Search articles..." oninput="renderArticles()" />
+    </div>
+
+    <div class="grid" id="articlesGrid"></div>
+
+    <section class="about" id="about">
+      <h2>TheEkratt के बारे में</h2>
+      <p>TheEkratt एक स्वतंत्र विचार-मंच है जहाँ लेखक आत्मचिंतन, विश्लेषण और अपने विचारों के दर्शन पर लेख साझा कर सकते हैं। उद्देश्य किसी विचार को थोपना नहीं बल्कि प्रश्न पूछना, समझना और चर्चा करना है।</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 TheEkratt — विचारों की स्वतंत्र दुनिया
+  </footer>
+
+  <!-- Read Article Modal -->
+  <div class="modal-backdrop" id="readModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('readModal')">&times;</button>
+      <span class="badge" id="readCat"></span>
+      <h2 id="readTitle" style="color:var(--navy); margin-bottom:0.4rem;"></h2>
+      <div class="meta" id="readMeta"></div>
+      <div id="readContent" style="white-space:pre-line; font-size:1rem; margin-bottom:1.2rem;"></div>
+
+      <div class="actions" style="margin-bottom:1rem;">
+        <button class="action-btn" id="readLikeBtn" onclick="toggleLike(currentArticleId, true)">❤️ <span id="readLikeCount">0</span> लाइक</button>
+        <span style="color:var(--muted); font-size:0.88rem;">👁️ <span id="readViewCount">0</span> व्यूज</span>
+      </div>
+
+      <div class="comments-section">
+        <h3 style="margin-bottom:1rem; color:var(--navy);">💬 कमेंट्स (<span id="commentCount">0</span>)</h3>
+        <div id="commentsList"></div>
+        <form onsubmit="submitComment(event)" style="margin-top:1rem;">
+          <div class="form-group">
+            <input type="text" id="commentName" placeholder="आपका नाम (Your Name)" required />
+          </div>
+          <div class="form-group">
+            <textarea id="commentText" style="min-height:80px;" placeholder="अपना विचार लिखें..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">कमेंट भेजें</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Article Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
+      <h2 style="color:var(--navy); margin-bottom:1rem;">नया लेख जोड़ें</h2>
+      <form onsubmit="addArticle(event)">
+        <div class="form-group">
+          <label>शीर्षक (Title)</label>
+          <input type="text" id="newTitle" required placeholder="लेख का शीर्षक लिखें" />
+        </div>
+        <div class="form-group">
+          <label>कैटेगरी / ग्रुप चुनें (Category)</label>
+          <select id="newCategory" required>
+            <option value="Philosophy">Philosophy / दर्शन</option>
+            <option value="Society">Society / समाज</option>
+            <option value="Politics">Politics / राजनीति</option>
+            <option value="Psychology">Psychology / मनोविज्ञान</option>
+            <option value="Ideas">Ideas / विचार</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>लेखक का नाम (Author)</label>
+          <input type="text" id="newAuthor" value="TheEkratt" required />
+        </div>
+        <div class="form-group">
+          <label>पूरा लेख (Content)</label>
+          <textarea id="newContent" required placeholder="यहाँ अपना लेख लिखें..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">प्रकाशित करें (Publish)</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // अगर आप स्थायी रूप से लेख जोड़ना चाहते हैं, तो नीचे DEFAULT_ARTICLES में नया ऑब्जेक्ट जोड़ें:
+    const DEFAULT_ARTICLES = [
+      {
+        id: "art-1",
+        title: "सुकरात और प्रश्न पूछने की कला",
+        category: "Philosophy",
+        author: "TheEkratt",
+        date: "27 Dec 2026",
+        content: "सुकरात का मानना था कि बिना परखा हुआ जीवन जीने योग्य नहीं है। जब हम प्रश्न पूछना शुरू करते हैं, तो हम केवल दूसरों की धारणाओं को ही नहीं, बल्कि अपने भीतर छिपे पूर्वाग्रहों को भी चुनौती देते हैं।
+
+दर्शन की शुरुआत इसी जिज्ञासा और संदेह से होती है। आज के दौर में जहाँ हर कोई उत्तर देने की जल्दी में है, सही प्रश्न पूछना सबसे बड़ा साहस है।",
+        views: 12,
+        likes: 4,
+        comments: [
+          { name: "अमित", text: "बहुत ही सार्थक विचार!" }
+        ]
+      },
+      {
+        id: "art-2",
+        title: "आधुनिक समाज और एकांत",
+        category: "Society",
+        author: "TheEkratt",
+        date: "26 Dec 2026",
+        content: "तकनीक ने हमें पूरी दुनिया से जोड़ दिया है, फिर भी आज का मनुष्य पहले से कहीं अधिक अकेला महसूस करता है। सोशल मीडिया की भीड़ में वास्तविक संवाद धीरे-धीरे खोता जा रहा है।
+
+जरूरत है कि हम स्क्रीन से बाहर निकलकर खुद से और अपनों से गहराई से जुड़ें।",
+        views: 8,
+        likes: 3,
+        comments: []
+      }
+    ];
+
+    let articles = JSON.parse(localStorage.getItem("theekratt_articles")) || DEFAULT_ARTICLES;
+    let likedIds = JSON.parse(localStorage.getItem("theekratt_likes")) || [];
+    let currentCategory = "All";
+    let currentArticleId = null;
+
+    function saveData() {
+      localStorage.setItem("theekratt_articles", JSON.stringify(articles));
+      localStorage.setItem("theekratt_likes", JSON.stringify(likedIds));
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.cat;
+        renderArticles();
+      });
+    });
+
+    function renderArticles() {
+      const grid = document.getElementById("articlesGrid");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+
+      const filtered = articles.filter(a => {
+        const matchCat = currentCategory === "All" || a.category === currentCategory;
+        const matchQuery = a.title.toLowerCase().includes(query) || a.content.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:2rem;">इस ग्रुप में अभी कोई लेख नहीं है। "+ नया लेख लिखें" पर क्लिक करके जोड़ें।</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => {
+        const isLiked = likedIds.includes(a.id);
+        const excerpt = a.content.length > 130 ? a.content.substring(0, 130) + "..." : a.content;
+        return `
+          <article class="card">
+            <div>
+              <span class="badge">${a.category}</span>
+              <h3 onclick="openArticle('${a.id}')">${a.title}</h3>
+              <div class="meta">${a.author} • ${a.date}</div>
+              <p class="excerpt">${excerpt}</p>
+            </div>
+            <div class="card-footer">
+              <span>👁️ ${a.views || 0}</span>
+              <div class="actions">
+                <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${a.id}', false)">❤️ ${a.likes || 0}</button>
+                <button class="action-btn" onclick="openArticle('${a.id}')">💬 ${(a.comments || []).length}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openArticle(id) {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      currentArticleId = id;
+      art.views = (art.views || 0) + 1;
+      saveData();
+
+      document.getElementById("readCat").textContent = art.category;
+      document.getElementById("readTitle").textContent = art.title;
+      document.getElementById("readMeta").textContent = `${art.author} • ${art.date}`;
+      document.getElementById("readContent").textContent = art.content;
+      document.getElementById("readViewCount").textContent = art.views;
+      document.getElementById("readLikeCount").textContent = art.likes || 0;
+
+      const likeBtn = document.getElementById("readLikeBtn");
+      likeBtn.classList.toggle("liked", likedIds.includes(id));
+
+      renderComments(art);
+      document.getElementById("readModal").classList.add("open");
+      renderArticles();
+    }
+
+    function renderComments(art) {
+      const list = document.getElementById("commentsList");
+      const comments = art.comments || [];
+      document.getElementById("commentCount").textContent = comments.length;
+      if (comments.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">अभी कोई कमेंट नहीं है। पहले कमेंट करने वाले बनें!</p>`;
+        return;
+      }
+      list.innerHTML = comments.map(c => `
+        <div class="comment-item">
+          <div class="comment-author">${c.name}</div>
+          <div class="comment-text">${c.text}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleLike(id, inModal) {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      if (likedIds.includes(id)) {
+        likedIds = likedIds.filter(x => x !== id);
+        art.likes = Math.max(0, (art.likes || 1) - 1);
+      } else {
+        likedIds.push(id);
+        art.likes = (art.likes || 0) + 1;
+      }
+      saveData();
+      if (inModal) {
+        document.getElementById("readLikeCount").textContent = art.likes;
+        document.getElementById("readLikeBtn").classList.toggle("liked", likedIds.includes(id));
+      }
+      renderArticles();
+    }
+
+    function submitComment(e) {
+      e.preventDefault();
+      const art = articles.find(a => a.id === currentArticleId);
+      if (!art) return;
+      const name = document.getElementById("commentName").value.trim();
+      const text = document.getElementById("commentText").value.trim();
+      if (!name || !text) return;
+      if (!art.comments) art.comments = [];
+      art.comments.push({ name, text });
+      saveData();
+      document.getElementById("commentName").value = "";
+      document.getElementById("commentText").value = "";
+      renderComments(art);
+      renderArticles();
+    }
+
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function addArticle(e) {
+      e.preventDefault();
+      const title = document.getElementById("newTitle").value.trim();
+      const category = document.getElementById("newCategory").value;
+      const author = document.getElementById("newAuthor").value.trim();
+      const content = document.getElementById("newContent").value.trim();
+      const date = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+      articles.unshift({
+        id: "art-" + Date.now(),
+        title, category, author, date, content,
+        views: 1, likes: 0, comments: []
+      });
+      saveData();
+      e.target.reset();
+      closeModal("addModal");
+      renderArticles();
+    }
+
+    renderArticles();
+  </script>
+</body>
+</html>
